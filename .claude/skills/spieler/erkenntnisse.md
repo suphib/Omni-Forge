@@ -1,5 +1,11 @@
 # Erkenntnisse (neu oben)
 
+## 2026-12-24 · v20 Rückmeldung von Suphi
+**Sicht:** Schulterkamera plus dichter Wald verdeckt Gegner und eigenen Mech. Bäume, Steine und Türme lösen sich jetzt zwischen Kamera und Mech bzw. Gegner auf, der Boden bleibt.
+**Schüsse:** Aus der Mitte abgefeuert verschwinden sie hinter dem eigenen Mech. Deshalb abwechselnd links und rechts, ohne Ziel geradeaus statt am Gelände entlang. Die Kanone blieb unverändert (Suphis Wunsch).
+**Ton:** Windrauschen und Dauerfläche nervten; Musik ohne durchgehende Töne bauen.
+**Alte Welten:** Zwei Bot-Läufe, alle drei Bosse jedes Mal besiegt.
+
 ## 2026-12-24 · v19 Weite Welt
 **Alte Welten:** Drei Bot-Läufe, alle drei Bosse jedes Mal besiegt, 1 Tod je Lauf, keine Seitenfehler. Laufanteil weiter rund 70 %.
 **Neue Welt:** Erstes Lager 5 s Anreise und 8 s Kampf. Der erste Titan fiel in 6,6 s → Lebenspunkte gut verdoppelt, danach 13,7 s und halbes Leben verloren.
