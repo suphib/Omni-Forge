@@ -2852,8 +2852,10 @@ try {
     else if(mode==="hinten"){ const a=player.fpYaw, py=groundY(player.x,player.z)+player.flyH, fk=(kampfK+=((player.aimT&&player.aimT.alive||time-(player.schussT??-9)<1.2&&time>=player.schussT?1:0)-kampfK)*Math.min(1,dt*3)), hint=1330+fk*170, seit=390+fk*410, cx=player.x-Math.cos(a)*hint-Math.sin(a)*seit, cz=player.z-Math.sin(a)*hint+Math.cos(a)*seit;   // über die Schulter
       let qx=cx, qz=cz;
       if(BASE&&!player.inBase){ for(let i=0;i<10&&Math.hypot(qx-BASE.x,qz-BASE.z)<BASE_R+80;i++){ qx+=(player.x-cx)*0.1; qz+=(player.z-cz)*0.1; } }   // nie in der Kuppel hängen
-      let cy=Math.max(py+790+fk*400-camPitch*620,groundY(qx,qz)+230); for(const t of [0.3,0.6]){ const g=groundY(qx+(player.x-qx)*t,qz+(player.z-qz)*t)+170, h=py+420; cy=Math.max(cy,h+(g-h)/(1-t)); }
-      tPos.set(qx, cy, qz); tLook.set(player.x+Math.cos(a)*1300-Math.sin(a)*120, py+400+Math.tan(camPitch)*2600, player.z+Math.sin(a)*1300+Math.cos(a)*120); }
+      const nah=clamp(Math.hypot(qx-player.x,qz-player.z)/Math.hypot(hint,seit),0.35,1); let cy=Math.max(py+240+(550+fk*400)*nah-camPitch*620,groundY(qx,qz)+230); for(const t of [0.3,0.6]){ const g=groundY(qx+(player.x-qx)*t,qz+(player.z-qz)*t)+170, h=py+420; cy=Math.max(cy,h+(g-h)/(1-t)); }
+      { const d=Math.hypot(qx-player.x,qz-player.z); cy=Math.max(cy,py+player.r*1.6+Math.sqrt(Math.max(0,1250*1250-d*d))); }
+      tPos.set(qx, cy, qz); const lx=player.x+Math.cos(a)*1300-Math.sin(a)*120, lz=player.z+Math.sin(a)*1300+Math.cos(a)*120, zumMech=Math.atan2(cy-py-player.r*1.8,Math.hypot(qx-player.x,qz-player.z));
+      tLook.set(lx, Math.min(py+400+Math.tan(camPitch)*2600, cy-Math.tan(zumMech-0.3-Math.max(0,camPitch)*0.5)*Math.hypot(lx-qx,lz-qz)), lz); }
     else if(mode==="oben"){ tPos.set(player.x, camGy+3300, player.z+160); tLook.set(player.x, camGy, player.z); }
     else { let H=2350, D=1750, cx=player.x, cz=player.z, lx=player.x, lz=player.z-200;
       if(slowmoT>0&&killPos){ const k=Math.sin(clamp(slowmoT/1.0,0,1)*Math.PI);
