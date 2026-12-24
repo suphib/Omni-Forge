@@ -12,7 +12,8 @@ const strat = JSON.parse(fs.readFileSync(path.join(skill, 'strategie.json'), 'ut
 const browser = await chromium.launch(launchArgs);
 const pg = await browser.newPage({ viewport: { width: 960, height: 540 } }); pg.setDefaultTimeout(0);
 const errs = []; pg.on('console', m => { if (m.type() === 'error' && !/404|favicon/.test(m.text())) errs.push(m.text()); }); pg.on('pageerror', e => errs.push('PAGEERROR: ' + e.message));
-await pg.goto(`http://127.0.0.1:${port}/${VER}/index.html`, { waitUntil: 'load' }); await pg.waitForTimeout(2000);
+await pg.goto(`http://127.0.0.1:${port}/${VER}/index.html?welt=berg`, { waitUntil: 'load' }); await pg.waitForTimeout(2000);
+if (await pg.$('#btnMech')) { await pg.click('#btnMech'); await pg.waitForTimeout(300); }   // ab v19 liegt die Mech-Auswahl hinter einem Knopf
 await pg.click('.card.stier'); await pg.waitForTimeout(400); await pg.click('#btnStart'); await pg.waitForTimeout(6000);
 await pg.addScriptTag({ path: path.join(here, 'bot.js') });
 const ev = (f, a) => pg.evaluate(f, a);

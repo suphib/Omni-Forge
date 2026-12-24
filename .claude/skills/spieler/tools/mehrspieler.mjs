@@ -14,10 +14,10 @@ const pages = []; const ctx = await browser.newContext({ viewport: { width: 960,
 for (const name of NAMES) {
   const pg = await ctx.newPage(); pg.setDefaultTimeout(0);
   pg.on('console', m => { if (m.type() === 'error' && !/404|favicon/.test(m.text())) errs.push(name + ': ' + m.text()); }); pg.on('pageerror', e => errs.push(name + ' PAGEERROR: ' + e.message));
-  await pg.goto(`http://127.0.0.1:${port}/${VER}/index.html?room=${ROOM}&name=${name}&slot=${name}${EXTRA}`, { waitUntil: 'load' }); pages.push(pg);
+  await pg.goto(`http://127.0.0.1:${port}/${VER}/index.html?welt=berg&room=${ROOM}&name=${name}&slot=${name}${EXTRA}`, { waitUntil: 'load' }); pages.push(pg);
 }
 await pages[0].waitForTimeout(2000);
-for (const pg of pages) { await pg.click('.card.stier'); await pg.waitForTimeout(300); await pg.click('#btnStart'); }
+for (const pg of pages) { if (await pg.$('#btnMech')) { await pg.click('#btnMech'); await pg.waitForTimeout(300); } await pg.click('.card.stier'); await pg.waitForTimeout(300); await pg.click('#btnStart'); }
 await pages[0].waitForTimeout(7000);
 for (const pg of pages) { await pg.addScriptTag({ path: path.join(here, 'bot.js') }); await pg.evaluate(c => __bot.setCfg(c), strat.bot || {}); }
 const log = []; const L = (...a) => { const t = a.join(' '); log.push(t); console.log(t); };

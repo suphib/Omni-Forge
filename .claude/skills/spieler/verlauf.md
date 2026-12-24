@@ -15,3 +15,6 @@ Eine Zeile pro Lauf (play.mjs ergänzt sie selbst). Ziel: schneller, weniger Tod
 | 2026-10-04 | v15 | v15-neu-2 | ja | 174 | 1 | 5244 | 1870 | 2468 | Vergleich mit Stand 2 |
 | 2026-10-04 | v15 | v15-neu-1 | ja | 211 | 1 | 6362 | 1870 | 1328 | Vergleich mit Stand 2 |
 | 2026-10-04 | v16 | v16-neu-1 | ja | 83 | 0 | 3818 | 1480 | 1382 | Kurzer Gegencheck v16 (nur 2 Bosse) |
+| 2026-12-24 | v19 | v19-lauf1 | ja | 188 | 1 | 8149 | 1630 | 2532 |  |
+| 2026-12-24 | v19 | v19-lauf2 | ja | 183 | 1 | 7267 | 2000 | 2480 |  |
+| 2026-12-24 | v19 | v19-lauf3 | ja | 166 | 1 | 6380 | 1960 | 2464 |  |

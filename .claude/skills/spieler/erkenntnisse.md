@@ -1,5 +1,11 @@
 # Erkenntnisse (neu oben)
 
+## 2026-12-24 · v19 Weite Welt
+**Alte Welten:** Drei Bot-Läufe, alle drei Bosse jedes Mal besiegt, 1 Tod je Lauf, keine Seitenfehler. Laufanteil weiter rund 70 %.
+**Neue Welt:** Erstes Lager 5 s Anreise und 8 s Kampf. Der erste Titan fiel in 6,6 s → Lebenspunkte gut verdoppelt, danach 13,7 s und halbes Leben verloren.
+**Fund:** `p.ring` war bei Orten zugleich Zahl (Abstand) und Leuchtring → Absturz beim Einnehmen eines Turms, sichtbar erst beim echten Durchspielen. **Lehre:** Jeden Ortstyp im Test wirklich abschließen, nicht nur ansehen.
+**Testfalle:** `keys` ist ein Set (`keys.add('w')`); wer vom Startlager blind nach Nordwesten läuft, landet im Portal zur Bergwelt.
+
 ## 2026-10-04 · v17 (Mehrspieler) und 3-gegen-3-Vergleich
 **Mehrspieler (zwei Bots):** Verbindung klappt über den Browser-Kanal. Getrennte Welten stimmen (jeder sieht den anderen nur als „in Welt X"). Nach dem Treffen in der Wiese trafen sich beide nach 12 s, schossen sich gegenseitig, ein PvP-Kill, 105 angezeigte Treffer je Seite, Abbilder im Mittel 51 Einheiten neben der echten Position (Maximum 500 beim Dash). **Lehre 1:** `browser.newPage()` erzeugt jedes Mal einen neuen Browser-Kontext — für den gemeinsamen Kanal braucht es *einen* Kontext mit mehreren Seiten. **Lehre 2:** Bots im selben Raum dürfen erst kämpfen, wenn das Szenario es will (`fightPlayers`), sonst ziehen sie sich schon in der Basis in den Kampf.
 **Vergleich je 3 Läufe (gleicher Bot):** v15: 187 s · 0,7 Tode · Schaden 5253. v17: 186 s · 0,3 Tode · Schaden 6623. → Zeit unverändert, aber der Bot kassiert 26 % mehr Schaden (Phasen und Bodenschlag zwingen zur Bewegung) und stirbt seltener. Ob das „mehr Spaß" ist, sagt der Bot nicht — das muss ein Mensch am Handy beurteilen (Bodenschlag-Kreis, Orbs, Kompass).
